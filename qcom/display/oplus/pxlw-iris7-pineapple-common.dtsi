@@ -66,7 +66,7 @@
 	};
 };
 
-&pm8550ve_gpios {
+&pm8550ve_i_gpios {
 	iris_wakeup_active: iris_wakeup_active {
 		pins = "gpio4";
 		function = "normal";
@@ -120,9 +120,9 @@
 		pinctrl-1 = <&iris_reset_suspend &iris_wakeup_suspend &iris_abyp_ready_suspend>;
 
 		qcom,iris-reset-gpio = <&tlmm 97 0>;
-		qcom,iris-wakeup-gpio = <&pm8550ve_gpios 4 0>;
+		qcom,iris-wakeup-gpio = <&pm8550ve_i_gpios 4 0>;
 		qcom,iris-abyp-ready-gpio = <&tlmm 174 0>;
-		qcom,iris-vdd-gpio = <&pm8550ve_gpios 7 0>;
+		qcom,iris-vdd-gpio = <&pm8550ve_i_gpios 7 0>;
 	};
 };
 

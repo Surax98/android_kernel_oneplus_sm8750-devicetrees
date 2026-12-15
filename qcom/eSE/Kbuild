@@ -52,10 +52,6 @@ dtbo-y += kera-ese-rcm-wcn7750-ufs4.dtbo
 dtbo-y += kera-ese-rcm.dtbo
 endif
 
-always-y	:= $(dtb-y) $(dtbo-y)
-subdir-y	:= $(dts-dirs)
-clean-files	:= *.dtb *.dtbo
-
 # waffle: pineapple DT targets restored from the 6.1 tree
 ifeq ($(CONFIG_ARCH_PINEAPPLE),y)
 dtbo-y += pineapple-ese-mtp.dtbo
@@ -65,3 +61,7 @@ dtbo-y += pineapple-v2-ese-mtp.dtbo
 dtbo-y += pineapple-v2-ese-cdp.dtbo
 dtbo-y += pineapple-v2-ese-qrd.dtbo
 endif
+
+always-y	:= $(dtb-y) $(dtbo-y)
+subdir-y	:= $(dts-dirs)
+clean-files	:= *.dtb *.dtbo

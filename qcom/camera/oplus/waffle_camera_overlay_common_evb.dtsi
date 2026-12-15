@@ -561,7 +561,7 @@
 		status = "ok";
 	};
 };
-&pm8550ve_gpios {
+&pm8550ve_i_gpios {
 	cam_sensor_vana_ultrawide_default: cam_sensor_vana_ultrawide_default {
 		pins = "gpio3";
 		function = "normal";

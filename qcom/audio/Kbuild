@@ -1,8 +1,10 @@
 DTC_INCLUDE += $(srctree)/../sm8650-modules/qcom/opensource/audio-kernel/include
 
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
-dtbo-y += pineapple-audio.dtbo \
-                 pineapple-audio-cdp.dtbo \
+dtbo-y += pineapple-audio.dtbo
+# waffle: reference boards are skipped for OPLUS device builds (as on 6.1)
+ifneq ($(CONFIG_OPLUS_DEVICE_DTBS), y)
+dtbo-y += pineapple-audio-cdp.dtbo \
                  pineapple-audio-wsa883x-cdp.dtbo \
                  pineapple-audio-cdp-nfc.dtbo \
                  pineapple-audio-mtp.dtbo \
@@ -13,6 +15,8 @@ dtbo-y += pineapple-audio.dtbo \
                  pineapple-audio-rcm.dtbo \
                  pineapple-audio-qrd-sku2.dtbo \
                  pineapplep-audio-hdk.dtbo
+endif
+dtbo-$(CONFIG_WAFFLE_DTB) += oplus/waffle-22825-audio-pineapple-overlay.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_SUN), y)
@@ -55,5 +59,3 @@ endif
  subdir-y    := $(dts-dirs)
  clean-files    := *.dtb *.dtbo
 
-# waffle: pineapple DT targets restored from the 6.1 tree
-dtbo-$(CONFIG_WAFFLE_DTB) += oplus/waffle-22825-audio-pineapple-overlay.dtbo

@@ -1199,7 +1199,7 @@
 	};
 };
 
-&pm8550ve_gpios {
+&pm8550ve_i_gpios {
 	cp_en_active: cp_en_active {
 		pins = "gpio8";
 		function = "normal";
@@ -1347,7 +1347,7 @@
 		oplus,ic_type = <OPLUS_CHG_IC_CP>;
 		oplus,ic_index = <0>;
 
-		oplus,cp_en-gpio = <&pm8550ve_gpios 8 0x00>;//check
+		oplus,cp_en-gpio = <&pm8550ve_i_gpios 8 0x00>;//check
 		oplus,cp_int-gpio = <&tlmm 181 0x00>;//check
 		pinctrl-names = "cp_en_active", "cp_en_sleep", "cp_int_default";
 		pinctrl-0 = <&cp_en_active>;
