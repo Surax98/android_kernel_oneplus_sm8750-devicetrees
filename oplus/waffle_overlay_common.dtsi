@@ -153,3 +153,17 @@
 		compatible = "oplus,midas-pdev";
 	};
 };
+
+/*
+ * PMK8550 KPDPWR+RESIN S1 bark (PON_HLOS interrupt 2), same PON block and
+ * interrupt as the OnePlus pineapple caihong overlays: lets pm8941-pwrkey raise
+ * OPLUS_PON_KPDPWR_RESIN_BARK so the panel is blanked before a forced reset.
+ */
+&pmk8550 {
+	pon_hlos@1300 {
+		pwrkey-resin {
+			compatible = "qcom,pmk8350-pwrkey-resin";
+			interrupts = <0x0 0x13 0x2 IRQ_TYPE_EDGE_BOTH>;
+		};
+	};
+};

@@ -43,3 +43,12 @@
 	};
 };
 
+
+/* Forced-reset panel protection (oplus_power_notifier, PMK8550 KPDPWR+RESIN bark) */
+&dsi_panel_AA545_P_3_A0005_dsc_cmd {
+	oplus,dsi-shutdown-poweroff-support;
+};
+
+&dsi_panel_AA545_P_1_A0006_dsc_cmd {
+	oplus,dsi-shutdown-poweroff-support;
+};
