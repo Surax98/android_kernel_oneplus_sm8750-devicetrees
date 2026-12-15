@@ -39,7 +39,26 @@ OPLUS_SUN_BOARDS += volkswagen-24816-sun-overlay.dtbo\
                     volkswagen-24885-sun-overlay-EU.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_SUN),y)
 dtb-y += $(OPLUS_SUN_BOARDS) $(SUN_BASE_DTB)
+endif
+
+# waffle (OnePlus 12, pineapple), restored from the 6.1 tree
+PINEAPPLE_BASE_DTB += ../qcom/pineapple.dtb ../qcom/pineapple-v2.dtb
+PINEAPPLE_APQ_BASE_DTB += ../qcom/pineapplep.dtb ../qcom/pineapplep-v2.dtb
+
+ifeq ($(CONFIG_WAFFLE_DTB),y)
+OPLUS_PINEAPPLE_BOARDS += waffle-22825-pineapple-overlay.dtbo\
+                          waffle-22825-pineapple-overlay-EVB.dtbo\
+                          waffle-22825-pineapple-overlay-EVT1.dtbo\
+                          waffle-22877-pineapple-overlay.dtbo\
+                          waffle-22877-pineapple-overlay-EVB.dtbo\
+                          waffle-22877-pineapple-overlay-EVT1.dtbo
+endif
+
+ifeq ($(CONFIG_ARCH_PINEAPPLE),y)
+dtb-y += $(OPLUS_PINEAPPLE_BOARDS) $(PINEAPPLE_BASE_DTB) $(PINEAPPLE_APQ_BASE_DTB)
+endif
 
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)

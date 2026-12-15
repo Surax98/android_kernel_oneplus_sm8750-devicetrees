@@ -23,3 +23,8 @@ endif
 always-y	:= $(dtb-y) $(dtbo-y)
 subdir-y	:= $(dts-dirs)
 clean-files	:= *.dtb *.dtbo
+
+# waffle: pineapple DT targets restored from the 6.1 tree
+ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
+dtbo-y += pineapple-eva-v2.dtbo
+endif

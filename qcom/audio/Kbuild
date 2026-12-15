@@ -54,3 +54,6 @@ endif
  always-y    := $(dtb-y) $(dtbo-y)
  subdir-y    := $(dts-dirs)
  clean-files    := *.dtb *.dtbo
+
+# waffle: pineapple DT targets restored from the 6.1 tree
+dtbo-$(CONFIG_WAFFLE_DTB) += oplus/waffle-22825-audio-pineapple-overlay.dtbo
