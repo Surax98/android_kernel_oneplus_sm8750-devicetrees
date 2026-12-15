@@ -466,13 +466,8 @@
 			};
 
 			socd_trip: socd-trip {
-//#ifdef OPLUS_FEATURE_THERMAL
-                                temperature = <100>;
-//#else
-/*
-                                temperature = <90>;
-*/
-//#endif /* OPLUS_FEATURE_THERMAL */
+				/* waffle: 90 as on waffle 6.1 (the 100 value came from a CPH2723 import) */
+				temperature = <90>;
 				hysteresis = <0>;
 				type = "passive";
 			};

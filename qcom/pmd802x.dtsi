@@ -117,7 +117,7 @@
 			pmd802x_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "hot";
+				type = "passive";
 			};
 
 			pmd802x_trip2: trip2 {

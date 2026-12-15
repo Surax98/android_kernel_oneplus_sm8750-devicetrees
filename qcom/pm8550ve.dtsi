@@ -151,7 +151,7 @@
 			pm8550ve_d_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "hot";
+				type = "passive";
 			};
 
 			pm8550ve_d_trip2: trip2 {
@@ -179,7 +179,7 @@
 			pm8550ve_f_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "hot";
+				type = "passive";
 			};
 
 			pm8550ve_f_trip2: trip2 {
@@ -207,7 +207,7 @@
 			pm8550ve_g_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "hot";
+				type = "passive";
 			};
 
 			pm8550ve_g_trip2: trip2 {
@@ -235,7 +235,7 @@
 			pm8550ve_i_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "hot";
+				type = "passive";
 			};
 
 			pm8550ve_i_trip2: trip2 {

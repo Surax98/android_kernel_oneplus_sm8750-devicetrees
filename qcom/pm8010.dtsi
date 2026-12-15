@@ -70,7 +70,7 @@
 			trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "hot";
+				type = "critical";
 			};
 
 			trip2 {
@@ -97,7 +97,7 @@
 			trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "hot";
+				type = "critical";
 			};
 
 			trip2 {
