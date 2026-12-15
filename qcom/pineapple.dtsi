@@ -64,7 +64,7 @@
 			power-domain-names = "psci";
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			#cooling-cells = <2>;
-			capacity-dmips-mhz = <1024>;
+			capacity-dmips-mhz = <488>;
 			dynamic-power-coefficient = <100>;
 			next-level-cache = <&L2_0>;
 			L2_0: l2-cache {
@@ -89,7 +89,7 @@
 			power-domain-names = "psci";
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			#cooling-cells = <2>;
-			capacity-dmips-mhz = <1024>;
+			capacity-dmips-mhz = <488>;
 			dynamic-power-coefficient = <100>;
 			next-level-cache = <&L2_0>;
 		};
@@ -105,7 +105,7 @@
 			next-level-cache = <&L2_2>;
 			#cooling-cells = <2>;
 			qcom,freq-domain = <&cpufreq_hw 3>;
-			capacity-dmips-mhz = <1792>;
+			capacity-dmips-mhz = <980>;
 			dynamic-power-coefficient = <238>;
 			L2_2: l2-cache {
 			      compatible = "arm,arch-cache";
@@ -124,7 +124,7 @@
 			power-domain-names = "psci";
 			qcom,freq-domain = <&cpufreq_hw 3>;
 			#cooling-cells = <2>;
-			capacity-dmips-mhz = <1792>;
+			capacity-dmips-mhz = <980>;
 			dynamic-power-coefficient = <238>;
 			next-level-cache = <&L2_2>;
 		};
@@ -139,7 +139,7 @@
 			power-domain-names = "psci";
 			qcom,freq-domain = <&cpufreq_hw 3>;
 			#cooling-cells = <2>;
-			capacity-dmips-mhz = <1792>;
+			capacity-dmips-mhz = <983>;
 			dynamic-power-coefficient = <238>;
 			next-level-cache = <&L2_4>;
 			L2_4: l2-cache {
@@ -160,7 +160,7 @@
 			power-domain-names = "psci";
 			qcom,freq-domain = <&cpufreq_hw 1>;
 			#cooling-cells = <2>;
-			capacity-dmips-mhz = <1792>;
+			capacity-dmips-mhz = <983>;
 			dynamic-power-coefficient = <238>;
 			next-level-cache = <&L2_5>;
 			L2_5: l2-cache {
@@ -180,7 +180,7 @@
 			power-domain-names = "psci";
 			qcom,freq-domain = <&cpufreq_hw 1>;
 			#cooling-cells = <2>;
-			capacity-dmips-mhz = <1792>;
+			capacity-dmips-mhz = <983>;
 			dynamic-power-coefficient = <238>;
 			next-level-cache = <&L2_6>;
 			L2_6: l2-cache {
@@ -200,7 +200,7 @@
 			power-domain-names = "psci";
 			qcom,freq-domain = <&cpufreq_hw 2>;
 			#cooling-cells = <2>;
-			capacity-dmips-mhz = <1894>;
+			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <588>;
 			next-level-cache = <&L2_7>;
 			L2_7: l2-cache {
@@ -218,30 +218,22 @@
 				core1 {
 					cpu = <&CPU1>;
 				};
-			};
-
-			cluster1 {
-				core0 {
+				core2 {
 					cpu = <&CPU2>;
 				};
-				core1 {
+				core3 {
 					cpu = <&CPU3>;
 				};
-				core2 {
+				core4 {
 					cpu = <&CPU4>;
 				};
-			};
-
-			cluster2 {
-				core0 {
+				core5 {
 					cpu = <&CPU5>;
 				};
-				core1 {
+				core6 {
 					cpu = <&CPU6>;
 				};
-			};
-			cluster3 {
-				core0 {
+				core7 {
 					cpu = <&CPU7>;
 				};
 			};
@@ -311,6 +303,10 @@
 };
 
 	soc: soc { };
+
+	hypervisor: hypervisor {
+		gh_watchdog: qcom,gh-watchdog { };
+	};
 };
 
 &soc {
@@ -1339,14 +1335,6 @@
 			    "freq-domain3";
 		clocks = <&rpmhcc RPMH_CXO_CLK>, <&gcc GCC_GPLL0>;
 		clock-names = "xo", "alternate";
-		interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_SPI 31 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_SPI 19 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_SPI 738 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "dcvsh0_int",
-				  "dcvsh1_int",
-				  "dcvsh2_int",
-				  "dcvsh3_int";
 		#freq-domain-cells = <1>;
 	};
 
@@ -3341,6 +3329,8 @@
 		reg = <0x0 0x9de80000 0x0 0x80000>;
 	};
 
+	/* #ifdef OPLUS_SENSOR_FEATURE
+*/
 	/*  reg = <0x0 0x9df00000 0x0 0x4080000>;  */
 	adsp_slpi_mem: adspslpi_region@9df00000 {
 		no-map;

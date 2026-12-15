@@ -1,8 +1,3 @@
-// SPDX-License-Identifier: BSD-3-Clause
-/*
- * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
- */
-
 #include <dt-bindings/thermal/thermal_qti.h>
 
 &soc {
@@ -11,6 +6,11 @@
 
 		modem {
 			qcom,instance-id = <QMI_MODEM_INST_ID>;
+
+			modem_bcl: modem_bcl {
+				qcom,qmi-dev-name = "bcl";
+				#cooling-cells = <2>;
+			};
 
 			modem_lte_dsc: modem_lte_dsc {
 				qcom,qmi-dev-name = "modem_lte_dsc";
@@ -84,6 +84,56 @@
 
 			modem_vdd: modem_vdd {
 				qcom,qmi-dev-name = "cpuv_restriction_cold";
+				#cooling-cells = <2>;
+			};
+
+			modem_nr_scg_sub1_dsc: modem_nr_scg_sub1_dsc {
+				qcom,qmi-dev-name = "modem_nr_scg_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			modem_lte_sub1_dsc: modem_lte_sub1_dsc {
+				qcom,qmi-dev-name = "modem_lte_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			modem_nr_sub1_dsc: modem_nr_sub1_dsc {
+				qcom,qmi-dev-name = "modem_nr_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			pa_nr_sdr0_sub1_dsc: pa_nr_sdr0_sub1_dsc {
+				qcom,qmi-dev-name = "pa_nr_sdr0_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			pa_lte_sdr0_sub1_dsc: pa_lte_sdr0_sub1_dsc {
+				qcom,qmi-dev-name = "pa_lte_sdr0_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			pa_nr_sdr0_scg_sub1_dsc: pa_nr_sdr0_scg_sub1_dsc {
+				qcom,qmi-dev-name = "pa_nr_sdr0_scg_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			mmw0_sub1_dsc: mmw0_sub1_dsc {
+				qcom,qmi-dev-name = "mmw0_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			mmw1_sub1_dsc: mmw1_sub1_dsc {
+				qcom,qmi-dev-name = "mmw1_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			mmw2_sub1_dsc: mmw2_sub1_dsc {
+				qcom,qmi-dev-name = "mmw2_sub1_dsc";
+				#cooling-cells = <2>;
+			};
+
+			mmw3_sub1_dsc: mmw3_sub1_dsc {
+				qcom,qmi-dev-name = "mmw3_sub1_dsc";
 				#cooling-cells = <2>;
 			};
 		};
