@@ -49,7 +49,7 @@
 };
 
 /*Do not delete pcie1 node, will caused probe failed issue.*/
-/* waffle 6.6: reference the base label; the KP4.0 node is named pcie@1c08000 */
+/* waffle 6.6: reference the base label instead of the node path */
 &pcie1 {
 	status = "disabled";
 };
