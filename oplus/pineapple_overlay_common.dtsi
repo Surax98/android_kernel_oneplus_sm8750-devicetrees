@@ -46,10 +46,12 @@
     };
     //#endif /*OPLUS_FEATURE_SECURITY_COMMON*/
 
-    /*Do not delete pcie1 node, will caused probe failed issue.*/
-    pcie1: qcom,pcie@1c08000 {
-            status = "disabled";
-    };
+};
+
+/*Do not delete pcie1 node, will caused probe failed issue.*/
+/* waffle 6.6: reference the base label; the KP4.0 node is named pcie@1c08000 */
+&pcie1 {
+	status = "disabled";
 };
 
 &reserved_memory {

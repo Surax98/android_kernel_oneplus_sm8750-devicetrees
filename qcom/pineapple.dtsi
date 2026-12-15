@@ -950,6 +950,11 @@
 			compatible = "qcom,msm-imem-mss-dsm";
 			reg = <0xc98 0x10>;
 		};
+
+		sys_dbg@af8 {
+			compatible = "qcom,msm-imem-gpu-dump-skip";
+			reg = <0xb0c 0x4>;
+		};
 	};
 
 	/* PIL spss node - for loading Secure Processor */
@@ -1791,6 +1796,7 @@
 		qcom,hyplog-enabled;
 		hyplog-address-offset = <0x410>;
 		hyplog-size-offset = <0x414>;
+		tmecrashdump-address-offset = <0x81CA0000>;
 	};
 
 	qcom_cedev: qcedev@1de0000 {
@@ -1803,7 +1809,9 @@
 		qcom,offload-ops-support;
 		qcom,bam-pipe-offload-cpb-hlos = <1>;
 		qcom,bam-pipe-offload-hlos-cpb = <3>;
+		qcom,bam-pipe-offload-hlos-cpb-1 = <8>;
 		qcom,bam-pipe-offload-hlos-hlos = <4>;
+		qcom,bam-pipe-offload-hlos-hlos-1 = <9>;
 		qcom,ce-hw-instance = <0>;
 		qcom,ce-device = <0>;
 		qcom,ce-hw-shared;
@@ -1830,7 +1838,7 @@
 			iommus = <&apps_smmu 0x0483 0x0>;
 			qcom,iommu-vmid = <0x9>;
 			qcom,secure-context-bank;
-			dma-coherent;
+			dma-noncoherent;
 		};
 	};
 
@@ -2105,6 +2113,24 @@
 			qcom,glinkpkt-dev-name = "qmc_cma";
 			qcom,glinkpkt-enable-ch-close;
 		};
+
+		qcom,glinkpkt-ctrl-cdsp {
+			qcom,glinkpkt-edge = "cdsp";
+			qcom,glinkpkt-ch-name = "LOOPBACK_CTL_CDSP";
+			qcom,glinkpkt-dev-name = "glink_pkt_ctrl_cdsp";
+		};
+
+		qcom,glinkpkt-data-cdsp {
+			qcom,glinkpkt-edge = "cdsp";
+			qcom,glinkpkt-ch-name = "LOOPBACK_DATA_CDSP";
+			qcom,glinkpkt-dev-name = "glink_pkt_data_cdsp";
+		};
+
+		qcom,glinkpkt-xpan_control {
+			qcom,glinkpkt-edge = "adsp";
+			qcom,glinkpkt-ch-name = "bt_cp_ctrl";
+			qcom,glinkpkt-dev-name = "bt_cp_ctrl";
+		};
 	};
 
 	qcom,glink {
@@ -2138,10 +2164,14 @@
 	qcom,chd {
 		compatible = "qcom,core-hang-detect";
 		label = "core";
-		qcom,threshold-arr = <0x17800058 0x17810058 0x17820058 0x17830058
-			0x17840058 0x17850058 0x17860058 0x17870058>;
-		qcom,config-arr = <0x17800060 0x17810060 0x17820060 0x17830060
-			0x17840060 0x17850060 0x17860060 0x17870060>;
+		qcom,chd-percpu-info = <&CPU0 0x17800058 0x17800060>,
+					<&CPU1 0x17810058 0x17810060>,
+					<&CPU2 0x17820058 0x17820060>,
+					<&CPU3 0x17830058 0x17830060>,
+					<&CPU4 0x17840058 0x17840060>,
+					<&CPU5 0x17850058 0x17850060>,
+					<&CPU6 0x17860058 0x17860060>,
+					<&CPU7 0x17870058 0x17870060>;
 	};
 
 	adsp_pas: remoteproc-adsp@03000000 {
@@ -2242,7 +2272,8 @@
 				<&aggre2_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
 		interconnect-names = "rproc_ddr", "crypto_ddr";
 
-		memory-region = <&mpss_mem &q6_mpss_dtb_mem &system_cma &mpss_dsm_mem &mpss_dsm_mem_2>;
+		memory-region = <&mpss_mem &q6_mpss_dtb_mem &system_cma &mpss_dsm_mem &mpss_dsm_mem_2
+				 &qlink_logging_mem>;
 		firmware-name = "modem.mdt", "modem_dtb.mdt";
 
 		/* Inputs from mss */
@@ -2465,6 +2496,7 @@
 		qcom,pas-id = <28>;
 		qcom,vmid = <45>;
 		qcom,firmware-name = "trustedvm";
+		qcom,keep-running;
 		memory-region = <&trust_ui_vm_mem &vm_comm_mem>;
 		virtio-backends = <&trust_ui_vm_virt_be0 &trust_ui_vm_virt_be1>;
 	};
@@ -2489,6 +2521,8 @@
 		qcom,vmid = <50>;
 		qcom,firmware-name = "cpusys_vm";
 		memory-region = <&cpusys_vm_mem>;
+		ext-region = <&chipinfo_mem>;
+		ext-label = <0x7>;
 	};
 
 	qcom,msm-cdsp-loader {
@@ -3048,6 +3082,17 @@
 		};
 	};
 
+	qcom_llcc_l3_vote: qcom,llcc-l3-vote {
+		qcom,target-dev = <&qcom_l3_dcvs_hw>;
+		qcom,secondary-map =
+			<  300000  300000 >,
+			<  466000  499200 >,
+			<  600000  614400 >,
+			<  806000  729600 >,
+			<  933000  844800 >,
+			< 1066000  940800 >;
+	};
+
 	bwmon_llcc: qcom,bwmon-llcc@240B7300 {
 		compatible = "qcom,bwmon4";
 		reg = <0x240B7400 0x300>, <0x240B7300 0x200>;
@@ -3057,6 +3102,7 @@
 		qcom,hw-timer-hz = <19200000>;
 		qcom,count-unit = <0x10000>;
 		qcom,target-dev = <&qcom_llcc_dcvs_hw>;
+		qcom,second-vote = <&qcom_llcc_l3_vote>;
 	};
 
 	bwmon_ddr: qcom,bwmon-ddr@24091000 {
@@ -3215,6 +3261,11 @@
 		reusable;
 	};
 
+	qlink_logging_mem: qlink_logging_region@84800000 {
+		no-map;
+		reg = <0x0 0x84800000 0x0 0x200000>;
+	};
+
 	mpss_dsm_mem: mpss_dsm_region@86b00000 {
 		no-map;
 		reg = <0x0 0x86b00000 0x0 0x4900000>;
@@ -3361,7 +3412,7 @@
 
 	hwfence_shbuf: hwfence-shmem {
 		no-map;
-		reg = <0x0 0xe6440000 0x0 0x2dd000>;
+		reg = <0x0 0xd4e23000 0x0 0x2dd000>;
 	};
 
 	vm_comm_mem: vm_comm_mem_region {
@@ -3644,3 +3695,65 @@
 	};
 };
 //#endif /* OPLUS_ARCH_EXTENDS */
+
+/* waffle: pineapple nodes carried by the waffle 6.1 devicetree (KP3.0) that
+ * the KP4.0 pineapple snapshot lacks; same bindings as KP4.0 sun. */
+&soc {
+	qcom_qseecom: qseecom@c1700000 {
+		compatible = "qcom,qseecom";
+		memory-region = <&qseecom_mem>;
+		qseecom_mem = <&qseecom_mem>;
+		qseecom_ta_mem = <&qseecom_ta_mem>;
+		qcom,no-user-contig-mem-support;
+		qcom,hlos-num-ce-hw-instances = <1>;
+		qcom,hlos-ce-hw-instance = <0>;
+		qcom,qsee-ce-hw-instance = <0>;
+		qcom,disk-encrypt-pipe-pair = <2>;
+		qcom,no-clock-support;
+		qcom,appsbl-qseecom-support;
+		qcom,commonlib64-loaded-by-uefi;
+		qcom,qsee-reentrancy-support = <2>;
+	};
+
+	qcom,hdcp {
+		compatible = "qcom,hdcp";
+		qcom,use-smcinvoke = <1>;
+	};
+
+	qcom_dynpf: qcom,dynpf {
+		compatible = "qcom,dynpf";
+	};
+
+	va_mini_dump {
+		compatible = "qcom,va-minidump";
+		memory-region = <&va_md_mem>;
+		status = "ok";
+	};
+
+	dmesg-dump {
+		compatible = "qcom,dmesg-dump";
+		qcom,primary-vm;
+		gunyah-label = <7>;
+		peer-name = <2>;
+		memory-region = <&vm_comm_mem>;
+		shared-buffer-size = <0x1000>;
+	};
+
+	qcom,gunyah-panic-notifier {
+		compatible = "qcom,gh-panic-notifier";
+		qcom,primary-vm;
+		gunyah-label = <9>;
+		peer-name = <2>;
+		memory-region = <&vm_comm_mem>;
+		shared-buffer-size = <0x1000>;
+	};
+};
+
+&reserved_memory {
+	va_md_mem: va_md_mem_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		size = <0 0x1000000>;
+	};
+};

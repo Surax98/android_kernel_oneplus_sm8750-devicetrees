@@ -46,6 +46,7 @@
 		audio_prm: q6prm {
 			compatible = "qcom,audio_prm";
 			reg = <GPR_SVC_ASM>;
+			qcom,sleep-api-supported = <1>;
 		};
 	};
 };

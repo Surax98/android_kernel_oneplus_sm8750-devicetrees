@@ -1592,6 +1592,26 @@
 			qcom,secure-cb;
 			qti,smmu-proxy-cb-id = <QTI_SMMU_PROXY_CAMERA_CB>;
 		};
+
+		msm_cam_smmu_cre {
+			compatible = "qcom,msm-cam-smmu-cb";
+			iommus = <&apps_smmu 0x18E0 0x000>;
+			qcom,iommu-faults = "non-fatal";
+			qcom,iommu-dma-addr-pool = <0x0 0x100000 0x0 0xffe00000>;
+			cam-smmu-label = "cre";
+			dma-coherent;
+			cre_iova_mem_map: iova-mem-map {
+				/* IO region is approximately 3.4 GB */
+				iova-mem-region-io {
+					iova-region-name = "io";
+					/* 1 MB pad for start */
+					iova-region-start = <0x0 0x100000>;
+					iova-region-len = <0x0 0xffe00000>;
+					iova-region-id = <0x3>;
+					status = "ok";
+				};
+			};
+		};
 	};
 
 	qcom,cam-cpas@ac13000 {
@@ -3320,6 +3340,7 @@
 		qos-val = <0x808>;
 		cam_hw_pid = <11>;
 		vmrm-resource-ids = <29 29 29>;
+		fw-pas-id = <33>;
 		status = "ok";
 	};
 
@@ -3464,4 +3485,54 @@
 		status = "ok";
 	};
 
+};
+
+/* waffle: CRE (used by the SM8650 camx HAL), as in the waffle 6.1 devicetree */
+&soc {
+	cam_cre: qcom,cam-cre {
+		compatible = "qcom,cam-cre";
+		compat-hw-name = "qcom,cre";
+		num-cre = <1>;
+		status = "ok";
+	};
+
+	cre: qcom,cre@acfc000 {
+		cell-index = <0>;
+		compatible = "qcom,cre";
+		reg =   <0xacfc000 0x200>,
+			<0xacfc400 0xB0>,
+			<0xacfc700 0x300>;
+		reg-names =
+			"cre_top",
+			"cre_bus_rd",
+			"cre_bus_wr";
+		reg-cam-base = <0xFC000 0xFC400 0xFC700>;
+		interrupts = <GIC_SPI 263 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "cre";
+		regulator-names = "gdsc";
+		gdsc-supply = <&cam_cc_titan_top_gdsc>;
+		clock-names =
+			"cre_ahb_clk",
+			"cre_clk_src",
+			"cre_clk",
+			"cre_cpas_clk_src";
+		clocks =
+			<&camcc CAM_CC_CRE_AHB_CLK>,
+			<&camcc CAM_CC_CRE_CLK_SRC>,
+			<&camcc CAM_CC_CRE_CLK>,
+			<&camcc CAM_CC_CPAS_CRE_CLK>;
+		clock-rates =
+			<0 200000000 0 0>,
+			<0 400000000 0 0>,
+			<0 480000000 0 0>,
+			<0 600000000 0 0>,
+			<0 600000000 0 0>;
+		clock-cntl-level = "lowsvs", "svs", "svs_l1", "nominal",
+			"turbo";
+		src-clock-name = "cre_clk_src";
+
+		clock-control-debugfs = "true";
+		cam_hw_pid = <7 31>;
+		status = "ok";
+	};
 };

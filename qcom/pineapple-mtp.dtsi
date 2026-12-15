@@ -54,6 +54,11 @@
 	/* VDDA_UFS_CORE */
 	vdda-phy-supply = <&pm_v6d_l1>;
 	vdda-phy-max-microamp = <211000>;
+	/*
+	 * Platforms supporting Gear 5 && Rate B require a different
+	 * voltage supply. Check the Power Grid document.
+	 */
+	vdda-phy-min-microvolt = <912000>;
 
 	/* VDDA_UFS_0_1P2 */
 	vdda-pll-supply = <&pm_v8_l3>;
@@ -77,6 +82,10 @@
 
 	vccq-supply = <&pm_v6c_l1>;
 	vccq-max-microamp = <1200000>;
+
+	/* Keep VCCQ voted across UFS shutdown (CAF VCCQ LDO OCP WA, waffle 6.1 qcom,vccq-shutdown) */
+	qcom,vccq-proxy-vote-supply = <&pm_v6c_l1>;
+	qcom,vccq-proxy-vote-max-microamp = <1200000>;
 
 	/* VDD_PX10 is voted for the ufs_reset_n */
 	qcom,vddp-ref-clk-supply = <&pm_v6c_l3>;
@@ -314,4 +323,13 @@
 	periph-d44-supply = <&L5N>;
 	periph-d45-supply = <&L6N>;
 	periph-d46-supply = <&L7N>;
+};
+
+/* waffle: USB-SS SDAM event interrupt and usb_mode cell (CAF 9f2630cc3), as on waffle 6.1 */
+&wcd_usbss {
+	interrupt-parent = <&spmi_bus>;
+	interrupts = <0x0 0xb6 0x1 IRQ_TYPE_EDGE_BOTH>;
+	interrupt-names = "usb_wcd";
+	nvmem-cells = <&usb_mode>;
+	nvmem-cell-names = "usb_mode";
 };
