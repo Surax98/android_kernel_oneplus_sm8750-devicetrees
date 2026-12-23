@@ -52,3 +52,42 @@
 &dsi_panel_AA545_P_1_A0006_dsc_cmd {
 	oplus,dsi-shutdown-poweroff-support;
 };
+
+/*
+ * Panel power sequencing for the 6.6 OPLUS display layer.
+ *
+ * With OPLUS_FEATURE_DISPLAY, dsi_panel_power_on/off in 6.6 switch only what
+ * oplus,panel-power-{on,off}-sequence describes (oplus_display_power.c):
+ * without it no supply or GPIO is ever switched and the panel stays on the
+ * regulator vote taken at probe. The 6.1 driver hard-coded these sequences
+ * by vendor name (dsi_panel.c, dsi_pwr.c, oplus_display_interface.c). The
+ * values below give the 6.1 order and minimum intervals on this board: the
+ * supply sleeps of oplus_dsi_panel_custom_pwr_supply plus the 6.1 vendor
+ * delays. Format, as in the OnePlus 13 A0005 panel: delay before the
+ * sequence, then <supply> <delay after> pairs, in ms.
+ */
+
+/*
+ * A0005, 6.1: vddio, 2 ms post-on, vout GPIO 91 high (oplus_panel_vddr_on)
+ * and 5 ms, 1 ms vci pre-on, vci, 15 ms post-on; reset in dsi_panel_prepare
+ * after LP11 following a 2 ms sleep, added here to the vci delay.
+ * Off: reset low, 1 ms vci pre-off, vci, vout low (oplus_panel_vddr_off)
+ * and 5 + 3 ms, 30 ms vddio pre-off, vddio, 70 ms.
+ */
+&dsi_panel_AA545_P_3_A0005_dsc_cmd {
+	oplus,panel-gpio1 = <&tlmm 91 0>;
+	oplus,panel-reset-position = <0x02>;
+	oplus,panel-power-on-sequence = "0", "vddio", "2", "gpio1", "6", "vci", "17";
+	oplus,panel-power-off-sequence = "1", "vci", "0", "gpio1", "38", "vddio", "70";
+};
+
+/*
+ * A0006, 6.1: vddio, 2 ms post-on, 1 ms vci pre-on, vci, 15 ms post-on,
+ * reset in power-on (no vout GPIO: oplus,gpio-pre-on had none to drive).
+ * Off: reset low, 1 ms vci pre-off, vci, 30 ms vddio pre-off, vddio, 70 ms.
+ */
+&dsi_panel_AA545_P_1_A0006_dsc_cmd {
+	oplus,panel-reset-position = <0x00>;
+	oplus,panel-power-on-sequence = "0", "vddio", "3", "vci", "15";
+	oplus,panel-power-off-sequence = "1", "vci", "30", "vddio", "70";
+};
