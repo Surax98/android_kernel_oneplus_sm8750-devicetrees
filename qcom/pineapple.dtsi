@@ -2696,6 +2696,7 @@
 		compatible = "qcom,cpucp-log";
 		reg = <0xd8040000 0x10000>, <0xd8050000 0x10000>;
 		mboxes = <&cpucp 1>;
+		qcom,log-type = <0>;
 	};
 
 	qcom_c1dcvs: qcom,c1dcvs {
