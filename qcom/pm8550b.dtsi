@@ -342,17 +342,38 @@
 	};
 
 	/*
-	 * Battery voltage (BCL sensor 2, BCL_VBAT_LVL0). The 6.6 qti_bcl_pmic5
-	 * driver registers this sensor only through a device-tree zone, while
-	 * the 6.1 driver created the "vbat" zone itself; without this node the
-	 * zone disappears and the QTI thermal HAL, which lists "vbat" for this
-	 * SoC, fails its sensor setup. No trips: 6.1 never programmed the vbat
-	 * comparator thresholds, which stay as the boot chain set them.
+	 * Battery voltage in mV (BCL sensor 2, BCL_VBAT_LVL0). The 6.6
+	 * qti_bcl_pmic5 driver registers this sensor only through a
+	 * device-tree zone, while the 6.1 driver created the "vbat" zone
+	 * itself and read its three trips back from the comparators. The
+	 * trips below are the values 6.1 reads on waffle. They only describe
+	 * the thresholds set by the boot chain: registering the zone does not
+	 * write them to the PMIC.
 	 */
 	vbat {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
 		thermal-sensors = <&pm8550b_bcl 2>;
+
+		trips {
+			vbat_lvl0: vbat-lvl0 {
+				temperature = <2790>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+
+			vbat_lvl1: vbat-lvl1 {
+				temperature = <2600>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+
+			vbat_lvl2: vbat-lvl2 {
+				temperature = <2300>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+		};
 	};
 
 	pm8550b-ibat-lvl0 {
