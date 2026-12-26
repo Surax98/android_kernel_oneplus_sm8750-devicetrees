@@ -32,7 +32,7 @@
 			qcom,bt-reset-gpio = <&tlmm 17 0>; /* BT_EN */
 			qcom,wl-reset-gpio = <&tlmm 16 0>; /* WL_EN */
 			qcom,bt-sw-ctrl-gpio = <&tlmm 18 0>; /* SW_CTRL */
-			mboxes = <&qmp_aop 0>;
+			qcom,qmp = <&aoss_qmp>;
 
 			qcom,bt-vdd18-aon-supply  = <&L15B>; /* BT VDD1.8 AON */
 			qcom,bt-vdd12-io-supply   = <&L3C>;  /* BT VDD1.2V IO */
