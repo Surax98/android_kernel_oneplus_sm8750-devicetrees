@@ -33,6 +33,12 @@
 		status = "ok";
 	};
 
+	oplus,camera_extension@0 {
+		compatible = "oplus,camera_extension";
+		enable_camera_extension;
+		status = "ok";
+	};
+
 };
 &cam_csiphy0{
 	cell-index = <0>;
