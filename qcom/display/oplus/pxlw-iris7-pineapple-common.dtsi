@@ -122,6 +122,9 @@
 		clocks = <&rpmhcc RPMH_DIV_CLK1>;
 		clock-names = "divclk";
 
+		/* chip on, new format, iris7, features, asic */
+		pxlw,iris-capability = <0x1 0x1 0x7 0x1a7 0x1>;
+
 		iris-reset-gpios = <&tlmm 97 0>;
 		iris-wakeup-gpios = <&pm8550ve_i_gpios 4 0>;
 		iris-abyp-ready-gpios = <&tlmm 174 0>;
