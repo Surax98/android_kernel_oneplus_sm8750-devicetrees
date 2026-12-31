@@ -119,10 +119,13 @@
 		pinctrl-0 = <&iris_reset_active &iris_wakeup_active &iris_abyp_ready_active>;
 		pinctrl-1 = <&iris_reset_suspend &iris_wakeup_suspend &iris_abyp_ready_suspend>;
 
-		qcom,iris-reset-gpio = <&tlmm 97 0>;
-		qcom,iris-wakeup-gpio = <&pm8550ve_i_gpios 4 0>;
-		qcom,iris-abyp-ready-gpio = <&tlmm 174 0>;
-		qcom,iris-vdd-gpio = <&pm8550ve_i_gpios 7 0>;
+		clocks = <&rpmhcc RPMH_DIV_CLK1>;
+		clock-names = "divclk";
+
+		iris-reset-gpios = <&tlmm 97 0>;
+		iris-wakeup-gpios = <&pm8550ve_i_gpios 4 0>;
+		iris-abyp-ready-gpios = <&tlmm 174 0>;
+		iris-vdd-gpios = <&pm8550ve_i_gpios 7 0>;
 	};
 };
 

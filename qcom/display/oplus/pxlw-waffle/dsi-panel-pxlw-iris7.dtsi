@@ -53,7 +53,6 @@
 };
 
 &sde_dsi {
-	pxlw,iris-lightup-config = <&mdss_iris_cfg_AA545_P_3_A0005_dsc_cmd>;
 	px_v18r-supply = <&L12B>;
 };
 
@@ -62,7 +61,7 @@
 };
 
 &dsi_panel_AA545_P_3_A0005_dsc_cmd {
-	pxlw,iris-chip-capability = <0x1 0x1 0x7 0x1ff 0x1>;
+	pxlw,iris-lightup-config = <&mdss_iris_cfg_AA545_P_3_A0005_dsc_cmd>;
 	qcom,iris-supply-entries = <&dsi_iris_pwr_supply>;
 };
 
